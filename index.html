@@ -294,7 +294,7 @@ tbody tr:hover{background:var(--surface2);}
         <div class="ds-line ds-sub">آخر تحديث: <b id="dsLastUpdate">—</b></div>
       </div>
     </div>
-    <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="display:none;">
+    <input type="file" id="excelFileInput" accept=".xlsx,.xlsm,.xls" style="display:none;">
     <button class="update-btn" id="updateDataBtn">🔄 تحديث البيانات</button>
     <button class="update-btn od-btn-secondary" id="undoUpdateBtn" style="display:none;" title="يرجّع البيانات كما كانت قبل آخر تحديث قمت به من هذا المتصفح">↩️ تراجع عن آخر تحديث</button>
   </div>
@@ -788,7 +788,7 @@ function isNewFormatWorkbook(workbook){
   const m = readSheetMatrix(workbook, 'بيانات السيارات');
   return !!(m && v2FindHeader(m, ['رقم اللوحة','حروف اللوحة','الموقع']));
 }
-function v2Num(v){ const s = cleanVal(v); if(s==='') return ''; const n = Number(s); if(Number.isNaN(n)) return s; return String(Math.round(n*100)/100); }
+function v2Num(v){ if(v instanceof Date){ v = (v.getTime() - new Date(1899,11,30).getTime() - (v.getTimezoneOffset()-new Date(1899,11,30).getTimezoneOffset())*60000)/86400000; } const s = cleanVal(v); if(s==='') return ''; const n = Number(s); if(Number.isNaN(n)) return s; return String(Math.round(n*100)/100); }
 function v2Time(v){
   if(v instanceof Date){ const d=new Date(v.getTime()+30000); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
   if(typeof v === 'number' && v < 1){ const mins=Math.round(v*1440); return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0'); }
@@ -828,7 +828,7 @@ function buildDashboardDataV2(workbook){
       for(let r=MH.row+1; r<mm.length; r++){ const row=mm[r]||[]; const num=cleanVal(mg(row,'رقم اللوحة')); if(!num) continue; rawMaint++;
         const c = findCar(num, cleanVal(mg(row,'حروف اللوحة')));
         const rec = { date:cleanVal(mg(row,'تاريخ الصيانة')), type:cleanVal(mg(row,'نوع الصيانة')), employee:cleanVal(mg(row,'اسم الموظف')),
-          price:v2Num(mg(row,'التكلفة (ر.س)')), odometer:v2Num(mg(row,'قراءة العداد')), notes:cleanVal(mg(row,'ملاحظات')) };
+          price:v2Num(mg(row,'التكلفة (ر.س)')), odometer:v2Num(mg(row,'قراءة العداد')), notes:cleanVal(mg(row,'ملاحظات')), project:cleanVal(mg(row,'المشروع')) };
         if(c) c.maintenance.push(rec); else unmatched.push({sheet:'الصيانة', row:r+1, plate:num, note:'رقم اللوحة غير موجود في بيانات السيارات'});
       } } }
   const hm = readSheetMatrix(workbook, 'استلام وتسليم');
@@ -868,7 +868,7 @@ function buildDashboardDataV2(workbook){
         const num=cleanVal(mg(row,'رقم اللوحة')); const car = num? findCar(num, cleanVal(mg(row,'حروف اللوحة'))) : null;
         expenses.push({ id:cleanVal(mg(row,'م')), date:cleanVal(mg(row,'تاريخ الصيانة')), doc:cleanVal(mg(row,'رقم المستند')), desc:cleanVal(mg(row,'نوع الصيانة')),
           cost:v2Num(mg(row,'التكلفة (ر.س)')), plate: car? car.plate : (num? (num+' '+cleanVal(mg(row,'حروف اللوحة'))).trim() : ''),
-          project: car? car.project : '', employee:cleanVal(mg(row,'اسم الموظف')), notes:cleanVal(mg(row,'ملاحظات')),
+          project: cleanVal(mg(row,'المشروع')) || (car? car.project : ''), employee:cleanVal(mg(row,'اسم الموظف')), notes:cleanVal(mg(row,'ملاحظات')),
           custody:cust, category:cleanVal(mg(row,'التصنيف')), stno:cleanVal(mg(row,'رقم البيان')) }); } } }
   const carsList = [...cars.values()];
   carsList.forEach(c=>{
@@ -1416,7 +1416,7 @@ function renderOverview(){
     {num:adminHandoverCount, lbl:'تسليم إلى الشئون الإدارية', icon:'🏢', cls:'c-primary', filters:{admin:'has'}},
     {num:unpaidInvoiceVehicles, lbl:'فواتير غير مدفوعة', icon:'🧾', cls:'c-warn', filters:{invoice:'unpaid'}},
     {num:scope.reduce((a,c)=>a+(c.violations||[]).length,0), lbl:'المخالفات المرورية', icon:'🚨', cls:'c-danger', filters:null, tab:'reports'},
-    {num:fmtMoney(scope.reduce((a,c)=>a+(c.violations||[]).filter(v=>v.status!=='مسددة').reduce((x,v)=>x+(Number(v.amount)||0),0),0)), lbl:'مخالفات غير مسددة', icon:'💸', cls:'c-warn', filters:null, tab:'reports'},
+    {num:scope.reduce((a,c)=>a+(c.violations||[]).filter(v=>v.status!=='مسددة').reduce((x,v)=>x+(Number(v.amount)||0),0),0).toLocaleString('en'), lbl:'مخالفات غير مسددة (ريال)', icon:'💸', cls:'c-warn', filters:null, tab:'reports'},
   ];
   document.getElementById('kpiGrid').innerHTML = kpis.map((k,i)=>`
     <div class="kpi ${k.cls} clickable" data-kpi-idx="${i}">
@@ -2161,7 +2161,7 @@ function monthReportData(ym){
   maint.sort((a,b)=>parseDate(a.m.date)-parseDate(b.m.date)); hand.sort((a,b)=>parseDate(a.h.date)-parseDate(b.h.date));
   const cost = maint.reduce((t,x)=>t+(parseFloat(x.m.price)||0),0);
   const byProj = new Map(), byLoc = new Map();
-  maint.forEach(({c,m})=>{ const p=(c.project||'بدون مشروع'), l=(c.locations&&c.locations[0])||'غير محدد', v=parseFloat(m.price)||0;
+  maint.forEach(({c,m})=>{ const p=(m.project||c.project||'بدون مشروع'), l=(c.locations&&c.locations[0])||'غير محدد', v=parseFloat(m.price)||0;
     const P=byProj.get(projKey(p))||{name:p,n:0,cost:0}; P.n++; P.cost+=v; byProj.set(projKey(p),P);
     const Lc=byLoc.get(l)||{name:l,n:0,cost:0}; Lc.n++; Lc.cost+=v; byLoc.set(l,Lc); });
   return { maint, hand, cost, cars:new Set(maint.map(x=>x.c.plate_key)).size, byProj:[...byProj.values()].sort((a,b)=>b.cost-a.cost), byLoc:[...byLoc.values()].sort((a,b)=>b.cost-a.cost), filtered: scope.length!==CARS.length };
@@ -2178,7 +2178,7 @@ function monthReportHtml(ym, R){
     </div>
     <h4 style="margin:10px 0 6px">🔧 أعمال الصيانة</h4>
     ${tbl(['التاريخ','اللوحة','المركبة','نوع الصيانة','الموظف','العداد','التكلفة','المشروع'],
-      R.maint.map(({c,m})=>`<tr>${td(esc(m.date),1)}${td(esc(c.plate),1)}${td(esc(c.make+' '+c.model))}${td(esc(m.type))}${td(esc(m.employee))}${td(esc(m.odometer))}${td(m.price?money(m.price):'—',1)}${td(esc(c.project))}</tr>`))}
+      R.maint.map(({c,m})=>`<tr>${td(esc(m.date),1)}${td(esc(c.plate),1)}${td(esc(c.make+' '+c.model))}${td(esc(m.type))}${td(esc(m.employee))}${td(esc(m.odometer))}${td(m.price?money(m.price):'—',1)}${td(esc(m.project||c.project))}</tr>`))}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px">
       <div><h4 style="margin:6px 0">حسب المشروع</h4>${tbl(['المشروع','العمليات','التكلفة'], R.byProj.map(p=>`<tr>${td(esc(p.name))}${td(p.n)}${td(money(p.cost),1)}</tr>`))}</div>
       <div><h4 style="margin:6px 0">حسب الموقع</h4>${tbl(['الموقع','العمليات','التكلفة'], R.byLoc.map(p=>`<tr>${td(esc(p.name))}${td(p.n)}${td(money(p.cost),1)}</tr>`))}</div>
@@ -2193,7 +2193,7 @@ function monthPrintDoc(ym, R){
   const logo = (document.querySelector('.brand-logo')||{}).src || '';
   const now = new Date(); const printed = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const e = v => esc(v==null?'':v);
-  const maintRows = R.maint.map(({c,m},i)=>`<tr><td class="n">${i+1}</td><td class="nw">${e(m.date)}</td><td class="plate">${e(c.plate)}</td><td>${e(c.make+' '+c.model)}</td><td class="wide">${e(m.type)}</td><td>${e(m.employee)}</td><td class="num">${m.odometer?Number(m.odometer).toLocaleString('en-US'):'—'}</td><td class="num b">${m.price?money(m.price):'—'}</td><td>${e(c.project)}</td></tr>`).join('');
+  const maintRows = R.maint.map(({c,m},i)=>`<tr><td class="n">${i+1}</td><td class="nw">${e(m.date)}</td><td class="plate">${e(c.plate)}</td><td>${e(c.make+' '+c.model)}</td><td class="wide">${e(m.type)}</td><td>${e(m.employee)}</td><td class="num">${m.odometer?Number(m.odometer).toLocaleString('en-US'):'—'}</td><td class="num b">${m.price?money(m.price):'—'}</td><td>${e(m.project||c.project)}</td></tr>`).join('');
   const handRows = R.hand.map(({c,h},i)=>`<tr><td class="n">${i+1}</td><td class="nw">${e(h.date)}</td><td class="plate">${e(c.plate)}</td><td>${e(c.make+' '+c.model)}</td><td><span class="tag ${h.action_type==='استلام'?'in':'out'}">${e(h.action_type)}</span></td><td>${e(h.employee)}</td><td>${e(h.project)}</td><td class="num">${h.odometer?Number(h.odometer).toLocaleString('en-US'):'—'}</td></tr>`).join('');
   const sumRows = list => list.map(p=>`<tr><td>${e(p.name)}</td><td class="num">${p.n}</td><td class="num b">${money(p.cost)}</td><td><div class="bar"><i style="width:${R.cost?Math.round(p.cost/R.cost*100):0}%"></i></div></td></tr>`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير أعمال ${monthTitle(ym)}</title>
@@ -2276,7 +2276,7 @@ function openMonthReport(ym){
   };
   ov.querySelector('#mrExcel').onclick = ()=>{
     const wb = XLSX.utils.book_new();
-    const s1 = XLSX.utils.json_to_sheet(R.maint.map(({c,m})=>({'التاريخ':m.date,'رقم اللوحة':c.plate,'المركبة':c.make+' '+c.model,'نوع الصيانة':m.type,'الموظف':m.employee,'العداد':m.odometer,'التكلفة':m.price?Number(m.price):'','المشروع':c.project,'الموقع':(c.locations||[]).join('، ')})));
+    const s1 = XLSX.utils.json_to_sheet(R.maint.map(({c,m})=>({'التاريخ':m.date,'رقم اللوحة':c.plate,'المركبة':c.make+' '+c.model,'نوع الصيانة':m.type,'الموظف':m.employee,'العداد':m.odometer,'التكلفة':m.price?Number(m.price):'','المشروع':m.project||c.project,'الموقع':(c.locations||[]).join('، ')})));
     const s2 = XLSX.utils.json_to_sheet(R.hand.map(({c,h})=>({'التاريخ':h.date,'رقم اللوحة':c.plate,'المركبة':c.make+' '+c.model,'الحركة':h.action_type,'الموظف':h.employee,'المشروع':h.project,'العداد':h.odometer})));
     [s1,s2].forEach(x=>{ x['!views']=[{RTL:true}]; });
     XLSX.utils.book_append_sheet(wb, s1, 'الصيانة'); XLSX.utils.book_append_sheet(wb, s2, 'استلام وتسليم');
