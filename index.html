@@ -358,6 +358,82 @@ tbody tr:hover td{background:#f3f6fb}
 .cc-row{gap:14px}
 #welcome .w-tile{padding:12px 14px}
 #welcome .w-desc{margin:18px 0 24px}
+/* ===== Executive overview ===== */
+.ex-hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:linear-gradient(120deg,#0b2036 0%,#12355a 60%,#1a4673 100%);color:#fff;border-radius:16px;padding:30px 34px;margin:6px 0 22px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(11,32,54,.25)}
+.ex-hero:after{content:"";position:absolute;left:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(201,162,39,.09)}
+.ex-kick{color:#d9b84a;font-weight:700;font-size:13px;letter-spacing:.3px}
+.ex-title{font-size:32px;font-weight:900;margin:6px 0 10px}
+.ex-verdict{font-size:14.5px;color:#d6e0ec;display:flex;align-items:center;gap:8px;line-height:1.7}
+.ex-verdict span{width:10px;height:10px;border-radius:50%;flex:none}
+.ex-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid rgba(255,255,255,.15)}
+.ex-metrics div{padding:14px 16px 0;border-left:1px solid rgba(255,255,255,.12)}
+.ex-metrics div:last-child{border-left:none}
+.ex-metrics b{display:block;font-size:28px;font-weight:800;font-family:'Segoe UI','Tajawal',sans-serif}
+.ex-metrics span{font-size:12.5px;color:#b8c6d6}
+.ex-gauge{position:relative;width:170px;height:170px;z-index:1}
+.ex-gauge svg{width:100%;height:100%}
+.ex-gv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ex-gv b{font-size:38px;font-weight:900;font-family:'Segoe UI','Tajawal',sans-serif}
+.ex-gv span{font-size:12px;color:#c9d5e3}
+.ex-row{display:grid;gap:18px;margin-bottom:18px}
+.ex-2{grid-template-columns:1.2fr 1fr}
+.ex-2b{grid-template-columns:1.25fr 1fr}
+.ex-col{display:flex;flex-direction:column;gap:18px}
+.ex-panel{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06);min-width:0}
+.ex-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eef1f5}
+.ex-h h3{margin:0;font-size:17px;font-weight:800;color:#0f2b46}
+.ex-h p{margin:3px 0 0;font-size:12.5px;color:#7a8696}
+.ex-no{font-family:'Segoe UI',sans-serif;font-weight:800;font-size:13px;color:#c9a227;border:2px solid #c9a227;border-radius:8px;padding:3px 7px;line-height:1.2;flex:none}
+.ex-sec-title{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;color:#0f2b46;margin:26px 0 14px}
+.ex-sec-title small{font-size:12.5px;color:#7a8696;font-weight:500}
+.ex-legend{font-size:12px;color:#6b7785;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.ex-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px}
+.ex-cmp{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;margin:11px 0}
+.ex-cmp-n{font-size:13.5px;font-weight:700;color:#0f2b46;display:flex;justify-content:space-between}
+.ex-cmp-n b{color:#1a9c6b;font-family:'Segoe UI',sans-serif}
+.ex-stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#eef1f5}
+.ex-stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+.ex-geo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ex-geo-i{background:#f7f9fc;border-radius:10px;padding:12px 14px;border-right:4px solid #15406b}
+.ex-geo-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.ex-geo-top b{font-size:16px;color:#0f2b46}.ex-geo-top span{font-size:12px;color:#6b7785}
+.ex-bar{height:7px;background:#e3e9f1;border-radius:4px;margin:9px 0 7px;overflow:hidden}.ex-bar i{display:block;height:100%;background:linear-gradient(90deg,#15406b,#2b5f96);border-radius:4px}
+.ex-geo-s{font-size:12px;color:#6b7785}
+.ex-trend-sum{font-size:13px;color:#6b7785;margin-bottom:10px}.ex-trend-sum b{color:#0f2b46;font-size:15px}
+.ex-trend{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:200px}
+.ex-tc{display:flex;flex-direction:column;align-items:center;height:100%;cursor:pointer}
+.ex-tc:hover .ex-tb i{background:linear-gradient(#e0bf55,#c9a227)}
+.ex-tv{font-size:11.5px;color:#0f2b46;font-weight:700;margin-bottom:4px;font-family:'Segoe UI',sans-serif}
+.ex-tb{flex:1;width:62%;display:flex;align-items:flex-end;background:#f1f4f8;border-radius:6px 6px 0 0}
+.ex-tb i{display:block;width:100%;background:linear-gradient(#2b5f96,#0f2b46);border-radius:6px 6px 0 0;transition:background .15s}
+.ex-tm{font-size:12px;color:#6b7785;margin-top:6px}
+#tab-overview .kpi-grid{grid-template-columns:repeat(7,minmax(0,1fr))}@media (max-width:1200px){#tab-overview .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+#tab-overview .ex-panel .chart-card{box-shadow:none;padding:0}
+@media (max-width:1000px){.ex-2,.ex-2b{grid-template-columns:1fr}.ex-hero{grid-template-columns:1fr}.ex-gauge{margin:auto}.ex-metrics{grid-template-columns:repeat(2,1fr)}.ex-metrics div:nth-child(2){border-left:none}}
+@media print{.ex-hero{box-shadow:none}.ex-panel{box-shadow:none;border:1px solid #dde3ea;break-inside:avoid}}
+/* ===== Page heroes & numbered sections ===== */
+.pg-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(120deg,#0b2036 0%,#12355a 65%,#1a4673 100%);color:#fff;border-radius:16px;padding:24px 30px;margin:4px 0 22px;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(11,32,54,.22)}
+.pg-hero:empty{display:none}
+.pg-hero:after{content:"";position:absolute;left:-50px;bottom:-80px;width:220px;height:220px;border-radius:50%;border:34px solid rgba(201,162,39,.09)}
+.pg-k{color:#d9b84a;font-weight:700;font-size:12.5px}
+.pg-hero h2{margin:4px 0 6px;font-size:28px;font-weight:900}
+.pg-hero p{margin:0;color:#c9d5e3;font-size:14px;line-height:1.7;max-width:620px}
+.pg-m{display:grid;grid-template-columns:repeat(4,minmax(110px,auto));z-index:1}
+.pg-m div{padding:4px 18px;border-right:1px solid rgba(255,255,255,.14);text-align:center}
+.pg-m b{display:block;font-size:25px;font-weight:800;font-family:'Segoe UI','Tajawal',sans-serif;white-space:nowrap}
+.pg-m span{font-size:11.5px;color:#b8c6d6}
+.pg-m .d b{color:#ff8a94}.pg-m .w b{color:#e8c95a}
+.tab-pane:not(#tab-overview) > .page-title, .tab-pane:not(#tab-overview) > .page-desc{display:none}
+#tab-overview > div > .page-title, #tab-overview > .page-desc{display:none}
+.tab-pane{counter-reset:sec}
+.tab-pane:not(#tab-overview) .chart-card > h3{counter-increment:sec;display:flex;align-items:center;gap:10px}
+.tab-pane:not(#tab-overview) .chart-card > h3:before{content:counter(sec,decimal-leading-zero);font-family:'Segoe UI',sans-serif;font-weight:800;font-size:12.5px;color:#c9a227;border:2px solid #c9a227;border-radius:8px;padding:2px 7px;line-height:1.3}
+.chart-card{border-radius:14px;padding:20px 22px}
+.alert-group > h3, .alert-group h3{color:#0f2b46;font-weight:800}
+.dq-card{border-top:4px solid #15406b}
+.toolbar{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06)}
+@media (max-width:1000px){.pg-hero{grid-template-columns:1fr}.pg-m{grid-template-columns:repeat(2,1fr);gap:12px 0}.pg-m div:nth-child(odd){border-right:none}}
+@media print{.pg-hero{box-shadow:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -481,27 +557,29 @@ tbody tr:hover td{background:#f3f6fb}
     <div id="printDate" style="display:none;"></div>
     <p class="page-desc">ملخص فوري لحالة جميع المركبات المسجلة، محسوب مباشرة من البيانات الفعلية.</p>
     <div id="overviewFilterStatus"></div>
+    <div id="execHero"></div>
+    <div class="ex-row ex-2">
+      <div class="ex-panel"><div class="ex-h"><span class="ex-no">01</span><div><h3>حالة الامتثال النظامي</h3><p>نسبة المركبات السارية / القريبة من الانتهاء / المنتهية لكل وثيقة</p></div></div><div id="exCompliance"></div></div>
+      <div class="ex-panel"><div class="ex-h"><span class="ex-no">02</span><div><h3>الانتشار الجغرافي</h3><p>توزيع المركبات على المواقع ونسبة الجاهزية في كل موقع</p></div></div><div id="exGeo"></div></div>
+    </div>
+    <div class="ex-row ex-2b">
+      <div class="ex-panel"><div class="ex-h"><span class="ex-no">03</span><div><h3>اتجاه الإنفاق على الصيانة</h3><p>آخر 6 أشهر — اضغط على أي شهر لفتح تقريره</p></div></div><div id="exTrend"></div></div>
+      <div class="ex-panel"><div class="ex-h"><span class="ex-no">04</span><div><h3>توزيع المركبات حسب المشروع</h3><p>أكبر المشاريع من حيث عدد المركبات</p></div></div><div id="projectConcentrationList"></div></div>
+    </div>
+    <div class="ex-sec-title"><span class="ex-no">05</span>المؤشرات التشغيلية <small>اضغط على أي مؤشر لعرض المركبات</small></div>
     <div class="kpi-grid" id="kpiGrid"></div>
-    <div class="chart-card" style="margin-bottom:20px;">
-      <h3>أهم المركبات التي تحتاج متابعة (Top 10)</h3>
-      <div id="topPriorityList"></div>
-    </div>
-    <div class="chart-card" style="margin-bottom:20px;">
-      <h3>توزيع المركبات حسب المشروع</h3>
-      <div id="projectConcentrationList"></div>
-    </div>
-    <div class="chart-card" style="margin-bottom:20px;">
-      <h3>اكتمال البيانات (Data Confidence)</h3>
-      <div id="dataConfidenceSummary"></div>
-    </div>
-    <div class="chart-card" style="margin-bottom:20px;">
-      <h3>أحدث التنبيهات التي تحتاج إجراء</h3>
-      <div id="overviewAlerts"></div>
+    <div class="ex-row ex-2b">
+      <div class="ex-panel"><div class="ex-h"><span class="ex-no">06</span><div><h3>أولويات المتابعة</h3><p>أهم 10 مركبات تحتاج قرارًا أو إجراءً</p></div></div><div id="topPriorityList"></div></div>
+      <div class="ex-col">
+        <div class="ex-panel"><div class="ex-h"><span class="ex-no">07</span><div><h3>اكتمال البيانات</h3><p>Data Confidence</p></div></div><div id="dataConfidenceSummary"></div></div>
+        <div class="ex-panel"><div class="ex-h"><span class="ex-no">08</span><div><h3>أحدث التنبيهات</h3><p>تحتاج إجراء</p></div></div><div id="overviewAlerts"></div></div>
+      </div>
     </div>
   </div>
 
   <!-- ===== FLEET TAB ===== -->
   <div class="tab-pane" id="tab-fleet" style="display:none;">
+    <div class="pg-hero" id="hero-fleet"></div>
     <h2 class="page-title">قائمة المركبات</h2>
     <p class="page-desc">ابحث وفلتر عبر جميع المركبات، واضغط على أي مركبة لعرض تفاصيلها الكاملة.</p>
 
@@ -591,6 +669,7 @@ tbody tr:hover td{background:#f3f6fb}
 
   <!-- ===== ALERTS TAB ===== -->
   <div class="tab-pane" id="tab-alerts" style="display:none;">
+    <div class="pg-hero" id="hero-alerts"></div>
     <h2 class="page-title">التنبيهات والإجراءات المطلوبة</h2>
     <p class="page-desc">قائمة ديناميكية بكل ما يحتاج متابعة عاجلة، محسوبة تلقائيًا من بيانات كل مركبة.</p>
     <div id="alertsFilterStatus"></div>
@@ -599,6 +678,7 @@ tbody tr:hover td{background:#f3f6fb}
 
   <!-- ===== ANALYTICS TAB ===== -->
   <div class="tab-pane" id="tab-analytics" style="display:none;">
+    <div class="pg-hero" id="hero-analytics"></div>
     <h2 class="page-title">الإحصائيات والتحليلات</h2>
     <p class="page-desc">توزيعات ومؤشرات محسوبة من بيانات الأسطول الفعلية.</p>
     <div id="analyticsFilterStatus"></div>
@@ -608,12 +688,14 @@ tbody tr:hover td{background:#f3f6fb}
 
   <!-- ===== DATA QUALITY TAB ===== -->
   <div class="tab-pane" id="tab-reports" style="display:none;">
+    <div class="pg-hero" id="hero-reports"></div>
     <h2 class="page-title">التقارير</h2>
     <p class="page-desc">اختار التقرير، اعرضه، واطبعه PDF أو نزّله Excel.</p>
     <div id="reportsBody"></div>
   </div>
 
   <div class="tab-pane" id="tab-quality" style="display:none;">
+    <div class="pg-hero" id="hero-quality"></div>
     <h2 class="page-title">جودة البيانات</h2>
     <p class="page-desc">تقرير تحقق شامل عن اكتمال الربط بين الشيتات، ونسب اكتمال البيانات. اضغط على أي رقم لعرض السجلات المتأثرة.</p>
     <div id="qualityFilterStatus"></div>
@@ -1518,6 +1600,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     if(btn.dataset.tab==='analytics') renderAnalytics();
     if(btn.dataset.tab==='quality') renderQuality();
     if(btn.dataset.tab==='reports') renderReports();
+    try{ renderPageHero(btn.dataset.tab); }catch(e){}
   });
 });
 
@@ -1591,6 +1674,63 @@ function renderOverview(){
   renderTopPriorityVehicles(scope);
   renderProjectConcentration(scope);
   renderDataConfidence(scope);
+  try{ renderExecutive(scope); }catch(e){ console.warn('[exec]', e); }
+}
+
+/* ===== Executive overview (strategic layout) ===== */
+function renderExecutive(scope){
+  const total = scope.length || 0, fmt = n => Number(n||0).toLocaleString('en');
+  const pct = (a,b) => b ? Math.round(a*100/b) : 0;
+  const ready = scope.filter(c=>!c.__needsAction).length;
+  const readyPct = pct(ready, total);
+  const assigned = scope.filter(c=>c.driver && String(c.driver).trim()).length;
+  const yr = String(new Date().getFullYear());
+  let costY = 0, costAll = 0;
+  scope.forEach(c=>(c.maintenance||[]).forEach(r=>{ const v = Number(r.price)||0; costAll += v; if(String(r.date||'').startsWith(yr)) costY += v; }));
+  const viol = scope.reduce((a,c)=>a+(c.violations||[]).length,0);
+  const urgent = scope.filter(c=>priorityScore(c).score>=3).length;
+  const today = new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const R = 54, C = 2*Math.PI*R, off = C*(1-readyPct/100);
+  const gcol = readyPct>=75 ? '#1a9c6b' : readyPct>=50 ? '#c9a227' : '#d33f4e';
+  const verdict = readyPct>=75 ? 'وضع الأسطول جيد' : readyPct>=50 ? 'الأسطول يحتاج متابعة' : 'الأسطول يحتاج تدخلًا عاجلًا';
+  document.getElementById('execHero').innerHTML = `
+  <div class="ex-hero">
+    <div class="ex-hero-l">
+      <div class="ex-kick">الملخص التنفيذي · ${esc(today)}</div>
+      <div class="ex-title">جاهزية أسطول المركبات</div>
+      <div class="ex-verdict"><span style="background:${gcol}"></span>${verdict} — ${fmt(ready)} من ${fmt(total)} مركبة مكتملة الوثائق والاستلام، و ${fmt(urgent)} مركبة أولوية عالية.</div>
+      <div class="ex-metrics">
+        <div><b>${fmt(total)}</b><span>إجمالي المركبات</span></div>
+        <div><b>${pct(assigned,total)}%</b><span>نسبة التسليم للسائقين</span></div>
+        <div><b>${fmt(Math.round(costY))}</b><span>إنفاق الصيانة ${yr} (ريال)</span></div>
+        <div><b>${fmt(viol)}</b><span>المخالفات المرورية</span></div>
+      </div>
+    </div>
+    <div class="ex-gauge">
+      <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" stroke="rgba(255,255,255,.14)" stroke-width="12" fill="none"/>
+      <circle cx="70" cy="70" r="${R}" stroke="${gcol}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"/></svg>
+      <div class="ex-gv"><b>${readyPct}%</b><span>مؤشر الجاهزية</span></div>
+    </div>
+  </div>`;
+  // 01 compliance
+  const dims = [['التفويض',c=>c.__auth.level],['رخصة السير',c=>c.__license.level],['التأمين',c=>c.__insurance.level],['الفحص الدوري',c=>(c.__inspection||{}).level],['جهاز التتبع',c=>c.no_tracking?'danger':'ok']];
+  document.getElementById('exCompliance').innerHTML = `<div class="ex-legend"><i style="background:#1a9c6b"></i>سارية <i style="background:#c9a227"></i>قريبة الانتهاء <i style="background:#d33f4e"></i>منتهية / غير موجودة <i style="background:#c5ccd6"></i>بدون تاريخ</div>` + dims.map(([n,f])=>{
+    const k={ok:0,warn:0,danger:0,other:0}; scope.forEach(c=>{const l=f(c); if(l==='ok'||l==='warn'||l==='danger') k[l]++; else k.other++;});
+    const seg=(v,col,t)=> v? `<i style="width:${v*100/total}%;background:${col}" title="${t}: ${v}">${v*100/total>=7?v:''}</i>`:'';
+    return `<div class="ex-cmp"><div class="ex-cmp-n">${n}<b>${pct(k.ok,total)}%</b></div><div class="ex-stack">${seg(k.ok,'#1a9c6b','سارية')}${seg(k.warn,'#c9a227','قريبة')}${seg(k.danger,'#d33f4e','منتهية')}${seg(k.other,'#c5ccd6','بدون تاريخ')}</div></div>`;
+  }).join('');
+  // 02 geography
+  const locs = {}; scope.forEach(c=>{ const l=(c.locations||[])[0]||'غير محدد'; (locs[l]=locs[l]||{n:0,r:0}).n++; if(!c.__needsAction) locs[l].r++; });
+  const L = Object.entries(locs).sort((a,b)=>b[1].n-a[1].n);
+  document.getElementById('exGeo').innerHTML = `<div class="ex-geo">${L.map(([l,v])=>`<div class="ex-geo-i"><div class="ex-geo-top"><b>${esc(l)}</b><span>${v.n} مركبة · ${pct(v.n,total)}%</span></div><div class="ex-bar"><i style="width:${pct(v.n,total)}%"></i></div><div class="ex-geo-s">جاهزية الموقع: <b style="color:${pct(v.r,v.n)>=75?'#1a9c6b':pct(v.r,v.n)>=50?'#a8861c':'#d33f4e'}">${pct(v.r,v.n)}%</b></div></div>`).join('')}</div>`;
+  // 03 trend
+  const months=[]; const d0=new Date(); d0.setDate(1);
+  for(let i=5;i>=0;i--){ const d=new Date(d0.getFullYear(), d0.getMonth()-i, 1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); }
+  const mv = months.map(m=>{ let v=0,n=0; scope.forEach(c=>(c.maintenance||[]).forEach(r=>{ if(String(r.date||'').startsWith(m)){ v+=Number(r.price)||0; n++; } })); return {m,v,n}; });
+  const mx = Math.max(1,...mv.map(x=>x.v)); const AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const sum6 = mv.reduce((a,x)=>a+x.v,0);
+  document.getElementById('exTrend').innerHTML = `<div class="ex-trend-sum"><b>${fmt(Math.round(sum6))}</b> ريال خلال 6 أشهر · متوسط شهري <b>${fmt(Math.round(sum6/6))}</b> ريال</div><div class="ex-trend">${mv.map(x=>`<div class="ex-tc" data-month="${x.m}" title="${x.n} عملية"><span class="ex-tv">${x.v?fmt(Math.round(x.v)):'—'}</span><div class="ex-tb"><i style="height:${Math.max(2,x.v*100/mx)}%"></i></div><span class="ex-tm">${AR[parseInt(x.m.slice(5))-1]}</span></div>`).join('')}</div>`;
+  document.querySelectorAll('#exTrend .ex-tc').forEach(el=>el.addEventListener('click',()=>{ if(typeof openMonthReport==='function') openMonthReport(el.dataset.month); }));
 }
 
 /* ================================================================
@@ -3133,6 +3273,31 @@ function renderCurrentTab(){
     }catch(e){}
   };
 })();
+/* ===== Page heroes (executive style) ===== */
+function renderPageHero(tab){
+  const el = document.getElementById('hero-'+tab); if(!el) return;
+  const cars = (typeof getFilteredCars==='function' ? getFilteredCars() : CARS) || [];
+  const n = cars.length, fmt = v => Number(v||0).toLocaleString('en'), pct=(a,b)=>b?Math.round(a*100/b):0;
+  const cnt = f => cars.filter(f).length;
+  let cost=0, ops=0; const byCar={};
+  cars.forEach(c=>(c.maintenance||[]).forEach(r=>{ const v=Number(r.price)||0; cost+=v; ops++; byCar[c.plate]=(byCar[c.plate]||0)+v; }));
+  const top = Object.entries(byCar).sort((a,b)=>b[1]-a[1])[0];
+  const rp = (typeof REPORT!=='undefined' && REPORT) || {};
+  const H = {
+    fleet:{k:'سجل الأسطول',t:'قائمة المركبات',d:'ابحث وفلتر عبر جميع المركبات، واضغط على أي مركبة لعرض ملفها الكامل.',
+      m:[[fmt(n),'مركبة في النطاق'],[pct(cnt(c=>c.driver),n)+'%','مسلّمة لسائقين'],[fmt(new Set(cars.map(c=>(c.locations||[])[0]).filter(Boolean)).size),'مواقع'],[fmt(new Set(cars.map(c=>c.project).filter(Boolean)).size),'مشاريع']]},
+    alerts:{k:'إدارة المخاطر',t:'التنبيهات والإجراءات المطلوبة',d:'كل ما يحتاج متابعة عاجلة، محسوب تلقائيًا من بيانات كل مركبة ومرتب حسب الخطورة.',
+      m:[[fmt(cnt(c=>c.__needsAction)),'مركبة تحتاج إجراء','d'],[fmt(cnt(c=>c.__auth.level==='danger')),'تفويض منتهي','d'],[fmt(cnt(c=>c.__license.level==='danger')),'رخصة سير منتهية','d'],[fmt(cnt(c=>c.__auth.level==='warn'||c.__license.level==='warn')),'تنتهي خلال 30 يوم','w']]},
+    analytics:{k:'التحليل المالي والتشغيلي',t:'الإحصائيات والتحليلات',d:'توزيعات ومؤشرات محسوبة من بيانات الأسطول الفعلية — المواقع والمشاريع والتكاليف.',
+      m:[[fmt(Math.round(cost)),'إجمالي تكلفة الصيانة (ريال)'],[fmt(ops),'عملية صيانة'],[fmt(Math.round(n?cost/n:0)),'متوسط التكلفة لكل مركبة'],[top?esc(top[0]):'—','أعلى مركبة تكلفة']]},
+    reports:{k:'مركز التقارير',t:'التقارير',d:'اختار التقرير، اعرضه، واطبعه PDF أو نزّله Excel — بيانات العُهد والصيانة الشهرية والمخالفات.',
+      m:[[fmt((rp.custodies||[]).length),'عهدة مسجلة'],[fmt(Math.round((rp.custodies||[]).reduce((a,c)=>a+(Number(c.amount)||0),0))),'إجمالي قيمة العُهد (ريال)'],[fmt(Math.round((rp.expenses||[]).reduce((a,x)=>a+(Number(x.cost)||0),0))),'مصروفات على العُهد (ريال)'],[fmt(cars.reduce((a,c)=>a+(c.violations||[]).length,0)),'مخالفة مرورية']]},
+    quality:{k:'حوكمة البيانات',t:'جودة البيانات',d:'تحقق شامل من اكتمال البيانات والربط بين الشيتات. اضغط على أي رقم لعرض السجلات المرتبطة.',
+      m:[[pct(cnt(c=>c.chassis),n)+'%','اكتمال رقم الهيكل'],[pct(cnt(c=>c.__auth.level!=='unknown'),n)+'%','اكتمال تاريخ التفويض'],[pct(cnt(c=>c.__license.level!=='unknown'),n)+'%','اكتمال تاريخ الرخصة'],[pct(cnt(c=>(c.locations||[]).length),n)+'%','اكتمال الموقع']]},
+  }[tab];
+  if(!H) return;
+  el.innerHTML = `<div class="pg-l"><div class="pg-k">${H.k}</div><h2>${H.t}</h2><p>${H.d}</p></div><div class="pg-m">${H.m.map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+}
 function renderAll(){
   computeDerived(CARS);
   refreshFilterOptions();
@@ -3141,6 +3306,7 @@ function renderAll(){
   renderCurrentTab();
   updateFilterBanner();
   if(window.updateWelcome) setTimeout(window.updateWelcome, 50);
+  try{ ['fleet','alerts','analytics','reports','quality'].forEach(renderPageHero); }catch(e){ console.warn('[hero]',e); }
 }
 
 /* ================================================================
