@@ -447,6 +447,67 @@ tbody tr:hover td{background:#f3f6fb}
 .cl-row{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #eef1f5;cursor:pointer;border-radius:8px}
 .cl-row:hover{background:#f3f6fb}
 .cl-row b{display:block;font-size:14px;color:#0f2b46}.cl-row small{display:block;font-size:12px;color:#6b7785}.cl-row .cl-st{color:#a0303b}
+/* ===== Vehicle cards v2 ===== */
+.car-card.vc{padding:0;border-top:none;overflow:hidden;display:flex;flex-direction:column;border-radius:14px;position:relative}
+.car-card.vc:before{content:"";position:absolute;top:0;right:0;bottom:0;width:5px;background:#1a9c6b}
+.car-card.vc.warn:before{background:#c9a227}.car-card.vc.danger:before{background:#d33f4e}
+.vc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 12px;background:linear-gradient(180deg,#f7f9fc,#fff)}
+.vc-id .cc-name{font-size:17px}
+.vc-plate{display:flex;align-items:stretch;border:2px solid #0f2b46;border-radius:7px;overflow:hidden;font-weight:800;background:#fff;flex:none;box-shadow:0 2px 6px rgba(15,43,70,.12)}
+.vc-plate span{padding:4px 8px;display:flex;align-items:center}
+.vc-plate .n{font-family:'Segoe UI',sans-serif;font-size:15px;color:#0f2b46;letter-spacing:1px}
+.vc-plate .l{border-right:2px solid #0f2b46;font-size:14px;color:#0f2b46}
+.vc-plate .k{background:#0f2b46;color:#fff;font-size:9px;padding:4px 5px;letter-spacing:.5px;font-family:'Segoe UI',sans-serif}
+.vc-status{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 20px 12px}
+.vc-badge{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:20px}
+.vc-badge.ok{background:#e3f5ec;color:#157a54}.vc-badge.warn{background:#fbf3dc;color:#8a6d12}.vc-badge.danger{background:#fde6e8;color:#b02a37}
+.vc-why{font-size:11.5px;color:#6b7785;background:#f1f4f8;padding:3px 8px;border-radius:20px}
+.vc-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:12px 20px;border-top:1px solid #eef1f5;border-bottom:1px solid #eef1f5}
+.vc-info div{min-width:0}
+.vc-info span{display:block;font-size:11.5px;color:#7a8696;margin-bottom:2px}
+.vc-info b{display:block;font-size:13.5px;color:#0f2b46;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-dots{display:flex;justify-content:space-between;gap:4px;padding:10px 20px;background:#fafbfd}
+.vc-dot{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#5b6878;font-weight:600}
+.vc-dot i{width:9px;height:9px;border-radius:50%;background:#c5ccd6}
+.vc-dot.ok i{background:#1a9c6b}.vc-dot.warn i{background:#c9a227}.vc-dot.bad i{background:#d33f4e}
+.vc-foot{display:grid;grid-template-columns:auto auto 1fr auto;gap:16px;align-items:center;padding:12px 20px;margin-top:auto}
+.vc-foot b{display:block;font-size:14px;color:#0f2b46;font-family:'Segoe UI','Tajawal',sans-serif}
+.vc-foot span{font-size:11px;color:#7a8696}
+.vc-go{font-size:12.5px;font-weight:800;color:#15406b;opacity:.55;transition:opacity .15s, transform .15s}
+.car-card.vc:hover .vc-go{opacity:1;color:#c9a227;transform:translateX(-3px)}
+.vc-flags{display:flex;gap:8px;padding:0 20px 12px}.vc-flags span{font-size:11.5px;font-weight:700;color:#b02a37;background:#fde6e8;padding:3px 9px;border-radius:20px}
+#tab-fleet .cards-grid, #cardsGrid{gap:18px}
+/* ===== Vehicle cards v3 (premium) ===== */
+.car-card.vx{padding:0;border:none;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 2px rgba(15,43,70,.06),0 12px 30px rgba(15,43,70,.08);transition:transform .2s, box-shadow .2s}
+.car-card.vx:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,43,70,.16)}
+.vx-band{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;background:linear-gradient(125deg,#0b2036,#15406b);color:#fff;position:relative}
+.vx-band:after{content:"";position:absolute;bottom:0;right:0;left:0;height:3px;background:#1a9c6b}
+.car-card.vx.warn .vx-band:after{background:#c9a227}.car-card.vx.danger .vx-band:after{background:#d33f4e}
+.vx-mk{font-size:17px;font-weight:800}.vx-mk span{color:#e0c35e}
+.vx-sub{font-size:11.5px;color:#9fb2c8;margin-top:2px;font-family:'Segoe UI','Tajawal',sans-serif}
+.vx-plate{display:flex;background:#fff;border-radius:6px;overflow:hidden;color:#0f2b46;font-weight:800;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.vx-plate span{padding:5px 9px}
+.vx-plate .n{font-family:'Segoe UI',sans-serif;font-size:15px;letter-spacing:1.5px}
+.vx-plate .l{border-right:2px solid #0f2b46;font-size:14px}
+.vx-mid{display:flex;align-items:center;gap:12px;padding:14px 18px 10px}
+.vx-ring{position:relative;width:54px;height:54px;flex:none}.vx-ring svg{width:100%;height:100%}
+.vx-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#0f2b46;font-family:'Segoe UI',sans-serif}
+.vx-st{min-width:0}.vx-st small{display:block;font-size:11.5px;color:#6b7785;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vx-badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px}
+.vx-badge.ok{background:#e3f5ec;color:#157a54}.vx-badge.warn{background:#fbf3dc;color:#8a6d12}.vx-badge.danger{background:#fde6e8;color:#b02a37}
+.vx-info{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding:8px 18px 12px}
+.vx-info div{min-width:0}.vx-info .w{grid-column:1/-1}
+.vx-info dt{font-size:10.5px;color:#8a96a5;font-weight:700;letter-spacing:.3px}
+.vx-info dd{margin:1px 0 0;font-size:13.5px;font-weight:700;color:#0f2b46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vx-cmp{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 18px 14px}
+.vx-cmp div{text-align:center}
+.vx-cmp i{display:block;height:5px;border-radius:3px;background:#d5dbe3;margin-bottom:5px}
+.vx-cmp .ok i{background:#1a9c6b}.vx-cmp .warn i{background:#c9a227}.vx-cmp .bad i{background:#d33f4e}
+.vx-cmp span{font-size:10.5px;color:#6b7785;font-weight:600}
+.vx-foot{display:flex;gap:18px;align-items:center;padding:11px 18px;background:#f6f8fb;border-top:1px solid #edf0f4;margin-top:auto}
+.vx-foot span{display:block;font-size:10.5px;color:#8a96a5}
+.vx-foot b{font-size:13.5px;color:#0f2b46;font-family:'Segoe UI','Tajawal',sans-serif}
+.vx-al{margin-right:auto;font-size:12px;font-weight:700;color:#b02a37}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -2146,25 +2207,39 @@ function renderGrid(list){
     return;
   }
   grid.innerHTML = list.map(c=>`
-    <div class="car-card" data-idx="${c.__idx}">
-      <div class="cc-top">
-        <div>
-          <div class="cc-name">${esc(c.make)} ${esc(c.model)}</div>
-          <div class="cc-sub">${esc(c.year)||'سنة غير محددة'} ${c.chassis? '· '+esc(c.chassis).slice(-6):''}</div>
-        </div>
-        <div class="plate-tag">${esc(c.plate)}</div>
+    ${(()=>{ const ps = priorityScore(c), lv = ps.score>=3?'danger':ps.score>0?'warn':'ok';
+      const pm = String(c.plate||'').match(/^\s*(\d+)\s*(.*)$/) || [null, c.plate||'', ''];
+      const mc = (c.maintenance||[]), cost = mc.reduce((x,r)=>x+(Number(r.price)||0),0);
+      const last = mc.map(r=>String(r.date||'')).filter(Boolean).sort().pop()||'';
+      const D = [['التفويض',c.__auth.level],['الرخصة',c.__license.level],['التأمين',c.__insurance.level],['الفحص',(c.__inspection||{}).level],['التتبع',c.no_tracking?'danger':'ok']];
+      const okN = D.filter(x=>x[1]==='ok').length + 0.5*D.filter(x=>!['ok','warn','danger'].includes(x[1])).length + 0.5*D.filter(x=>x[1]==='warn').length, sc = Math.round(okN*100/D.length);
+      const col = sc>=80?'#1a9c6b':sc>=50?'#c9a227':'#d33f4e';
+      const R=22, C=2*Math.PI*R;
+      const lvTxt = {danger:'أولوية عالية',warn:'تحتاج متابعة',ok:'جاهزة للتشغيل'}[lv];
+      const cls = l => l==='ok'?'ok':l==='warn'?'warn':l==='danger'?'bad':'na';
+      return `<div class="car-card vx ${lv}" data-idx="${c.__idx}">
+      <div class="vx-band">
+        <div class="vx-t"><div class="vx-mk">${esc(c.make)} <span>${esc(c.model)}</span></div>
+          <div class="vx-sub">${esc(c.year)||'—'}${c.chassis? ' · VIN …'+esc(String(c.chassis).slice(-6)):''}</div></div>
+        <div class="vx-plate"><span class="n">${esc(pm[1])}</span><span class="l">${esc(pm[2])}</span></div>
       </div>
-      <div class="cc-row"><span>السائق الحالي</span><b>${esc(c.driver)||'—'}</b></div>
-      <div class="cc-row"><span>المشروع</span><b>${esc(c.project)||'—'}</b></div>
-      <div class="cc-row"><span>الموقع</span><b>${esc((c.locations||[]).join('، '))||'—'}</b></div>
-      <div class="chips">
-        ${driverChip(c)}
-        ${statusChipFor('التأمين', c.__insurance)}
-        ${statusChipFor('الرخصة', c.__license)}
-        <span class="chip">${c.maintenance_count} صيانة</span>
-        ${c.accidents_count? `<span class="chip danger">${c.accidents_count} حادث</span>`:''}
+      <div class="vx-mid">
+        <div class="vx-ring" title="مؤشر امتثال المركبة: الوثائق السارية من 5 (الناقصة تُحسب نصف)"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" stroke="#e8edf3" stroke-width="5" fill="none"/><circle cx="27" cy="27" r="${R}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-sc/100)).toFixed(1)}" transform="rotate(-90 27 27)"/></svg><b>${sc}%</b></div>
+        <div class="vx-st"><span class="vx-badge ${lv}">${lvTxt}</span><small>${ps.reasons.length? esc(ps.reasons.slice(0,2).map(r=>r.txt).join(' · ')) : 'كل الوثائق والاستلام مكتملة'}</small></div>
       </div>
-    </div>`).join('');
+      <dl class="vx-info">
+        <div><dt>السائق</dt><dd>${esc(c.driver)||'بدون مستلم'}</dd></div>
+        <div><dt>الموقع</dt><dd>${esc((c.locations||[])[0]||'—')}</dd></div>
+        <div class="w"><dt>المشروع</dt><dd title="${esc(c.project)}">${esc(c.project)||'—'}</dd></div>
+      </dl>
+      <div class="vx-cmp">${D.map(([n,l])=>`<div class="${cls(l)}"><i></i><span>${n}</span></div>`).join('')}</div>
+      <div class="vx-foot">
+        <div><span>الصيانة</span><b>${c.maintenance_count||mc.length}</b></div>
+        <div><span>التكلفة</span><b>${cost?Math.round(cost).toLocaleString('en'):'—'}</b></div>
+        <div><span>آخر صيانة</span><b>${last||'—'}</b></div>
+        ${c.accidents_count||(c.violations||[]).length?`<div class="vx-al">${c.accidents_count?'💥 '+c.accidents_count:''} ${(c.violations||[]).length?'🚨 '+(c.violations||[]).length:''}</div>`:''}
+      </div>
+    </div>`; })()}`).join('');
   grid.querySelectorAll('.car-card').forEach(el=>el.addEventListener('click', ()=>openModal(parseInt(el.dataset.idx))));
 }
 
