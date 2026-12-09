@@ -311,6 +311,53 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif}
 .update-btn{background:#0f2b46}
 .update-btn:hover{background:#163d63}
 .home-btn{position:relative}
+/* ===== Cover tiles & cover button ===== */
+#welcome .w-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:18px;max-width:760px}
+#welcome .w-tile{font-family:inherit;text-align:right;background:#fff;border:1px solid #d9dee5;border-bottom:4px solid #0f2b46;border-radius:8px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:transform .15s, box-shadow .15s, border-color .15s;color:#0f2b46}
+#welcome .w-tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,43,70,.12);border-bottom-color:#c9a227}
+#welcome .w-tile i{font-style:normal;font-size:22px}
+#welcome .w-tile b{font-size:16px;font-weight:800}
+#welcome .w-tile small{font-size:12px;color:#7a8696;line-height:1.5}
+.cover-btn{border:none;padding:9px 14px;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;color:#0f2b46;border:1px solid #d9dee5;background:#fff}
+.cover-btn:hover{border-color:#c9a227;color:#c9a227}
+/* ===== Visual polish across pages ===== */
+body{background:#f3f5f9;background-image:radial-gradient(#e2e7ef 1px,transparent 1px);background-size:22px 22px}
+.page-title{color:#0f2b46;font-weight:900;font-size:25px;position:relative;padding-right:16px}
+.page-title:before{content:"";position:absolute;right:0;top:15%;bottom:15%;width:5px;border-radius:4px;background:#c9a227}
+.page-desc{color:#6b7785}
+.tabs{background:#f1f4f8}
+.tab-btn{transition:background .15s,color .15s}
+.tab-btn:not(.active):not(.cover-btn):hover{background:#e6ecf4;color:#0f2b46}
+.kpi{border:none;border-radius:12px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06);transition:transform .18s, box-shadow .18s}
+.kpi:before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:#0f2b46}
+.kpi.c-ok:before{background:#1a9c6b}.kpi.c-warn:before{background:#c9a227}.kpi.c-danger:before{background:#d33f4e}
+.kpi.clickable:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,43,70,.12)}
+.kpi .icon{width:40px;height:40px;border-radius:10px;font-size:18px}
+.kpi .num{font-size:30px;color:#0f2b46;font-family:'Segoe UI','Tajawal',sans-serif}
+.kpi .lbl{font-size:13px;font-weight:600;color:#5b6878}
+.chart-card,.dq-card,.table-wrap{border:none;border-radius:12px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06)}
+.chart-card h3{color:#0f2b46;font-weight:800;padding-bottom:10px;border-bottom:2px solid #eef1f5;position:relative}
+.chart-card h3:after{content:"";position:absolute;bottom:-2px;right:0;width:60px;height:2px;background:#c9a227}
+.dq-card{transition:transform .18s}.dq-card:hover{transform:translateY(-3px)}
+.car-card{border:none;border-radius:12px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06);border-top:4px solid #0f2b46}
+.car-card:hover{border-top-color:#c9a227;box-shadow:0 14px 30px rgba(15,43,70,.12)}
+.cc-name{color:#0f2b46;font-weight:800}
+.plate-tag{border-color:#0f2b46;color:#0f2b46;background:linear-gradient(#fff,#f6f8fb)}
+thead th{background:#0f2b46;color:#fff;font-weight:700;border-bottom:3px solid #c9a227}
+tbody tr:nth-child(even) td{background:#fafbfd}
+tbody tr:hover td{background:#f3f6fb}
+.alert-item{border-radius:10px;border-top:none;border-bottom:none;border-left:none;box-shadow:0 2px 8px rgba(15,43,70,.06);transition:transform .15s}
+.alert-item:hover{transform:translateX(-3px)}
+.modal{border-radius:14px}
+.modal-head{background:linear-gradient(135deg,#0b2036,#15406b);border-bottom:4px solid #c9a227}
+.mtab-btn.active{color:#0f2b46!important;border-bottom-color:#c9a227!important}
+.search-box{border-radius:10px}
+.clear-btn{border-radius:8px}
+.bar-fill{background:linear-gradient(90deg,#15406b,#2b5f96)!important}
+@media print{body{background:#fff!important}.cover-btn{display:none}}
+.cc-row{gap:14px}
+#welcome .w-tile{padding:12px 14px}
+#welcome .w-desc{margin:18px 0 24px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -325,8 +372,13 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif}
         <p class="w-desc w-in d3">متابعة لحظية لكل مركبات الشركة: المستلمين والمشاريع والمواقع، الصيانة والمصروفات والعُهد، الفحص الدوري والتفويض والمخالفات — مع تنبيهات فورية وتقارير جاهزة للطباعة.</p>
         <div class="w-btns w-in d4">
           <button class="w-btn primary" data-go="overview">ادخل إلى لوحة الأسطول &nbsp;←</button>
-          <button class="w-btn" data-go="alerts">⚠ التنبيهات</button>
-          <button class="w-btn" data-go="reports">🖨 التقارير</button>
+        </div>
+        <div class="w-tiles w-in d4">
+          <button class="w-tile" data-go="fleet"><i>🚗</i><b>المركبات</b><small>بحث وفلترة وبيانات كل مركبة</small></button>
+          <button class="w-tile" data-go="alerts"><i>⚠️</i><b>التنبيهات</b><small>الوثائق والتفويض والفحص</small></button>
+          <button class="w-tile" data-go="analytics"><i>📊</i><b>الإحصائيات</b><small>المواقع والمشاريع والتكاليف</small></button>
+          <button class="w-tile" data-go="reports"><i>🖨️</i><b>التقارير</b><small>العُهد والشهري والمخالفات</small></button>
+          <button class="w-tile" data-go="quality"><i>✅</i><b>جودة البيانات</b><small>النواقص والتكرار</small></button>
         </div>
         <div class="w-hint w-in d4" id="wUpdated"></div>
       </div>
@@ -364,6 +416,7 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif}
     </div>
   </div>
   <div class="tabs" id="tabs">
+    <button class="cover-btn" id="coverBtn" type="button" title="الرجوع لصفحة الغلاف">⌂ الغلاف</button>
     <button class="tab-btn active" data-tab="overview">الرئيسية</button>
     <button class="tab-btn" data-tab="fleet">المركبات</button>
     <button class="tab-btn" data-tab="alerts">التنبيهات</button>
@@ -3057,7 +3110,8 @@ function renderCurrentTab(){
   const w = document.getElementById('welcome'); if(!w) return;
   const lg = document.querySelector('.brand-logo'); if(lg) document.getElementById('wLogo').src = lg.src;
   function close(tab){ w.classList.add('hide'); setTimeout(()=>{ w.style.display='none'; }, 450);
-    if(tab && tab!=='overview'){ const b=document.querySelector('.tab-btn[data-tab="'+tab+'"]'); if(b) b.click(); } }
+    if(tab){ const b=document.querySelector('.tab-btn[data-tab="'+tab+'"]'); if(b) b.click(); } }
+  document.getElementById('coverBtn').addEventListener('click', e=>{ e.stopPropagation(); e.preventDefault(); w.style.display='grid'; w.scrollTop=0; requestAnimationFrame(()=>w.classList.remove('hide')); if(window.updateWelcome) window.updateWelcome(); });
   w.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.go)));
   document.addEventListener('keydown', e=>{ if(e.key==='Enter' && w.style.display!=='none' && !w.classList.contains('hide')) close('overview'); });
   window.updateWelcome = function(){
