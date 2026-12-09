@@ -434,6 +434,19 @@ tbody tr:hover td{background:#f3f6fb}
 .toolbar{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.06)}
 @media (max-width:1000px){.pg-hero{grid-template-columns:1fr}.pg-m{grid-template-columns:repeat(2,1fr);gap:12px 0}.pg-m div:nth-child(odd){border-right:none}}
 @media print{.pg-hero{box-shadow:none}}
+.ex-seg{cursor:pointer;transition:filter .15s, transform .15s}
+.ex-seg:hover{filter:brightness(1.12);transform:scaleY(1.18)}
+.ex-geo-i{cursor:pointer;transition:transform .15s, box-shadow .15s}
+.ex-geo-i:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,43,70,.12);border-right-color:#c9a227}
+.cl-ov{position:fixed;inset:0;z-index:300;background:rgba(11,32,54,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.cl-box{background:#fff;border-radius:14px;width:100%;max-width:720px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.cl-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#0b2036,#15406b);color:#fff;border-bottom:4px solid #c9a227}
+.cl-head b{display:block;font-size:17px}.cl-head span{font-size:12px;color:#c9d5e3}
+.cl-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px}
+.cl-body{overflow:auto;padding:10px 14px}
+.cl-row{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #eef1f5;cursor:pointer;border-radius:8px}
+.cl-row:hover{background:#f3f6fb}
+.cl-row b{display:block;font-size:14px;color:#0f2b46}.cl-row small{display:block;font-size:12px;color:#6b7785}.cl-row .cl-st{color:#a0303b}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -1716,13 +1729,28 @@ function renderExecutive(scope){
   const dims = [['التفويض',c=>c.__auth.level],['رخصة السير',c=>c.__license.level],['التأمين',c=>c.__insurance.level],['الفحص الدوري',c=>(c.__inspection||{}).level],['جهاز التتبع',c=>c.no_tracking?'danger':'ok']];
   document.getElementById('exCompliance').innerHTML = `<div class="ex-legend"><i style="background:#1a9c6b"></i>سارية <i style="background:#c9a227"></i>قريبة الانتهاء <i style="background:#d33f4e"></i>منتهية / غير موجودة <i style="background:#c5ccd6"></i>بدون تاريخ</div>` + dims.map(([n,f])=>{
     const k={ok:0,warn:0,danger:0,other:0}; scope.forEach(c=>{const l=f(c); if(l==='ok'||l==='warn'||l==='danger') k[l]++; else k.other++;});
-    const seg=(v,col,t)=> v? `<i style="width:${v*100/total}%;background:${col}" title="${t}: ${v}">${v*100/total>=7?v:''}</i>`:'';
-    return `<div class="ex-cmp"><div class="ex-cmp-n">${n}<b>${pct(k.ok,total)}%</b></div><div class="ex-stack">${seg(k.ok,'#1a9c6b','سارية')}${seg(k.warn,'#c9a227','قريبة')}${seg(k.danger,'#d33f4e','منتهية')}${seg(k.other,'#c5ccd6','بدون تاريخ')}</div></div>`;
+    const seg=(v,col,t,lv)=> v? `<i class="ex-seg" data-dim="${n}" data-lv="${lv}" style="width:${v*100/total}%;background:${col}" title="${n} — ${t}: ${v} مركبة (اضغط للعرض)">${v*100/total>=7?v:''}</i>`:'';
+    return `<div class="ex-cmp"><div class="ex-cmp-n">${n}<b>${pct(k.ok,total)}%</b></div><div class="ex-stack">${seg(k.ok,'#1a9c6b','سارية','ok')}${seg(k.warn,'#c9a227','قريبة الانتهاء','warn')}${seg(k.danger,'#d33f4e','منتهية / غير موجودة','danger')}${seg(k.other,'#c5ccd6','بدون تاريخ','other')}</div></div>`;
   }).join('');
+  const dimF = Object.fromEntries(dims);
+  const lvName = {ok:'سارية',warn:'قريبة الانتهاء',danger:'منتهية / غير موجودة',other:'بدون تاريخ'};
+  document.querySelectorAll('#exCompliance .ex-seg').forEach(el=>el.addEventListener('click',()=>{
+    const f = dimF[el.dataset.dim], lv = el.dataset.lv;
+    const list = scope.filter(c=>{ const l=f(c); return lv==='other' ? !(l==='ok'||l==='warn'||l==='danger') : l===lv; });
+    showCarList(`${el.dataset.dim} — ${lvName[lv]}`, list);
+  }));
   // 02 geography
   const locs = {}; scope.forEach(c=>{ const l=(c.locations||[])[0]||'غير محدد'; (locs[l]=locs[l]||{n:0,r:0}).n++; if(!c.__needsAction) locs[l].r++; });
   const L = Object.entries(locs).sort((a,b)=>b[1].n-a[1].n);
-  document.getElementById('exGeo').innerHTML = `<div class="ex-geo">${L.map(([l,v])=>`<div class="ex-geo-i"><div class="ex-geo-top"><b>${esc(l)}</b><span>${v.n} مركبة · ${pct(v.n,total)}%</span></div><div class="ex-bar"><i style="width:${pct(v.n,total)}%"></i></div><div class="ex-geo-s">جاهزية الموقع: <b style="color:${pct(v.r,v.n)>=75?'#1a9c6b':pct(v.r,v.n)>=50?'#a8861c':'#d33f4e'}">${pct(v.r,v.n)}%</b></div></div>`).join('')}</div>`;
+  document.getElementById('exGeo').innerHTML = `<div class="ex-geo">${L.map(([l,v])=>`<div class="ex-geo-i" data-loc="${esc(l)}" title="اضغط لعرض مركبات ${esc(l)}"><div class="ex-geo-top"><b>${esc(l)}</b><span>${v.n} مركبة · ${pct(v.n,total)}%</span></div><div class="ex-bar"><i style="width:${pct(v.n,total)}%"></i></div><div class="ex-geo-s">جاهزية الموقع: <b style="color:${pct(v.r,v.n)>=75?'#1a9c6b':pct(v.r,v.n)>=50?'#a8861c':'#d33f4e'}">${pct(v.r,v.n)}%</b></div></div>`).join('')}</div>`;
+  document.querySelectorAll('#exGeo .ex-geo-i').forEach(el=>el.addEventListener('click',()=>{
+    const loc = el.dataset.loc;
+    if(loc==='غير محدد'){ showCarList('مركبات بدون موقع محدد', scope.filter(c=>!(c.locations||[])[0])); return; }
+    document.querySelector('.tab-btn[data-tab="fleet"]').click();
+    document.getElementById('clearFilters').click();
+    const fl = document.getElementById('f_location'); if(fl) fl.value = loc;
+    applyGlobalFilters();
+  }));
   // 03 trend
   const months=[]; const d0=new Date(); d0.setDate(1);
   for(let i=5;i>=0;i--){ const d=new Date(d0.getFullYear(), d0.getMonth()-i, 1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); }
@@ -3273,6 +3301,18 @@ function renderCurrentTab(){
     }catch(e){}
   };
 })();
+/* ===== Quick vehicle list popup ===== */
+function showCarList(title, list){
+  let ov = document.getElementById('carListOv');
+  if(!ov){ ov = document.createElement('div'); ov.id='carListOv'; ov.className='cl-ov'; document.body.appendChild(ov);
+    ov.addEventListener('click', e=>{ if(e.target===ov || e.target.closest('.cl-x')) ov.style.display='none'; });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') ov.style.display='none'; }); }
+  const lbl = c => [c.__auth&&('التفويض: '+c.__auth.label), c.__license&&('الرخصة: '+c.__license.label)].filter(Boolean).join(' • ');
+  ov.innerHTML = `<div class="cl-box"><div class="cl-head"><div><b>${esc(title)}</b><span>${list.length} مركبة — اضغط على أي مركبة لفتح ملفها</span></div><button class="cl-x">✕</button></div>
+  <div class="cl-body">${list.length? list.map(c=>`<div class="cl-row" data-idx="${c.__idx}"><span class="plate-tag">${esc(c.plate)}</span><div><b>${esc([c.make,c.model].filter(Boolean).join(' '))}${c.driver?' · '+esc(c.driver):''}</b><small>${esc(c.project||'')}${(c.locations||[])[0]?' — '+esc(c.locations[0]):''}</small><small class="cl-st">${esc(lbl(c))}</small></div></div>`).join('') : '<div class="empty-note">لا توجد مركبات</div>'}</div></div>`;
+  ov.querySelectorAll('.cl-row').forEach(r=>r.addEventListener('click',()=>{ ov.style.display='none'; openModal(parseInt(r.dataset.idx)); }));
+  ov.style.display='flex';
+}
 /* ===== Page heroes (executive style) ===== */
 function renderPageHero(tab){
   const el = document.getElementById('hero-'+tab); if(!el) return;
