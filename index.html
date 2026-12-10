@@ -508,6 +508,34 @@ tbody tr:hover td{background:#f3f6fb}
 .vx-foot span{display:block;font-size:10.5px;color:#8a96a5}
 .vx-foot b{font-size:13.5px;color:#0f2b46;font-family:'Segoe UI','Tajawal',sans-serif}
 .vx-al{margin-right:auto;font-size:12px;font-weight:700;color:#b02a37}
+/* ===== Vehicle cards v4 (split) ===== */
+.car-card.vd{display:grid;grid-template-columns:122px minmax(0,1fr);padding:0;border:none;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(15,43,70,.05),0 10px 26px rgba(15,43,70,.08);transition:transform .18s, box-shadow .18s}
+.car-card.vd:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,43,70,.15)}
+.vd-s{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px 8px;color:#fff;text-align:center;background:linear-gradient(160deg,#0b2036,#1a4673)}
+.vd.warn .vd-s{background:linear-gradient(160deg,#7a5f0f,#b08c1e)}
+.vd.danger .vd-s{background:linear-gradient(160deg,#7e1a25,#b02a37)}
+.vd-pl{background:#fff;color:#0f2b46;border-radius:7px;padding:6px 9px;font-weight:900;line-height:1.25;box-shadow:0 4px 12px rgba(0,0,0,.25);min-width:78px}
+.vd-pl .n{display:block;font-family:'Segoe UI',sans-serif;font-size:18px;letter-spacing:1.5px;border-bottom:2px solid #0f2b46;padding-bottom:2px;margin-bottom:2px}
+.vd-pl .l{font-size:14px}
+.vd-lv{font-size:12.5px;font-weight:800}
+.vd-why{font-size:10.5px;opacity:.85;line-height:1.4}
+.vd-b{padding:14px 16px 12px;min-width:0;display:flex;flex-direction:column}
+.vd-t{display:flex;align-items:baseline;gap:8px}.vd-t b{font-size:16.5px;color:#0f2b46;font-weight:800}.vd-t span{font-size:12px;color:#8a96a5;font-family:'Segoe UI',sans-serif}
+.vd-kv{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:10px 0 10px}
+.vd-kv div{min-width:0}.vd-kv .w{grid-column:1/-1}
+.vd-kv span{display:block;font-size:10.5px;color:#8a96a5;font-weight:700}
+.vd-kv b{display:block;font-size:13px;color:#0f2b46;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-kv em{font-style:normal;font-family:'Segoe UI','Tajawal',sans-serif}
+.vd-dots{display:flex;flex-wrap:wrap;gap:4px 11px;border-top:1px dashed #e2e6ec;padding-top:9px;margin-top:auto;font-size:11px;color:#5b6878;font-weight:600}
+.vd-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c5ccd6;margin-left:4px}
+.vd-dots .ok i{background:#1a9c6b}.vd-dots .warn i{background:#c9a227}.vd-dots .bad i{background:#d33f4e}
+.vd-dots .vd-al{margin-right:auto;color:#b02a37;font-weight:800}
+@media (max-width:520px){.car-card.vd{grid-template-columns:100px minmax(0,1fr)}}
+.reg-box{background:#f7f9fc;border:1px dashed #cfd8e3;border-radius:12px;padding:14px}
+.reg-img{display:block;max-width:100%;max-height:340px;border-radius:10px;box-shadow:0 6px 18px rgba(15,43,70,.15);margin:auto}
+.reg-empty,.reg-wait{color:#7a8696;font-size:13px;text-align:center;padding:16px}
+.reg-pdf{display:inline-block;font-weight:700;color:#15406b}
+.vd-reg{font-style:normal;margin-right:auto;font-size:15px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -676,6 +704,7 @@ tbody tr:hover td{background:#f3f6fb}
         <option value="maint">الأكثر صيانة</option>
       </select>
       <button class="clear-btn" id="toggleFilters" type="button">⚙️ فلاتر متقدمة</button>
+      <label class="clear-btn" id="regBulkBtn" style="cursor:pointer" title="اختار صور/PDF الاستمارات مرة واحدة — اسم كل ملف لازم يكون رقم اللوحة (مثال: 5801.jpg)">🪪 رفع استمارات<input type="file" id="regBulkInput" multiple accept="image/*,application/pdf" hidden></label>
       <button class="clear-btn" id="exportFleetBtn" title="تصدير القائمة الحالية (بعد الفلاتر) إلى ملف إكسيل">📥 تصدير إلى إكسيل</button>
     </div>
 
@@ -2212,32 +2241,22 @@ function renderGrid(list){
       const mc = (c.maintenance||[]), cost = mc.reduce((x,r)=>x+(Number(r.price)||0),0);
       const last = mc.map(r=>String(r.date||'')).filter(Boolean).sort().pop()||'';
       const D = [['التفويض',c.__auth.level],['الرخصة',c.__license.level],['التأمين',c.__insurance.level],['الفحص',(c.__inspection||{}).level],['التتبع',c.no_tracking?'danger':'ok']];
-      const okN = D.filter(x=>x[1]==='ok').length + 0.5*D.filter(x=>!['ok','warn','danger'].includes(x[1])).length + 0.5*D.filter(x=>x[1]==='warn').length, sc = Math.round(okN*100/D.length);
-      const col = sc>=80?'#1a9c6b':sc>=50?'#c9a227':'#d33f4e';
-      const R=22, C=2*Math.PI*R;
-      const lvTxt = {danger:'أولوية عالية',warn:'تحتاج متابعة',ok:'جاهزة للتشغيل'}[lv];
       const cls = l => l==='ok'?'ok':l==='warn'?'warn':l==='danger'?'bad':'na';
-      return `<div class="car-card vx ${lv}" data-idx="${c.__idx}">
-      <div class="vx-band">
-        <div class="vx-t"><div class="vx-mk">${esc(c.make)} <span>${esc(c.model)}</span></div>
-          <div class="vx-sub">${esc(c.year)||'—'}${c.chassis? ' · VIN …'+esc(String(c.chassis).slice(-6)):''}</div></div>
-        <div class="vx-plate"><span class="n">${esc(pm[1])}</span><span class="l">${esc(pm[2])}</span></div>
-      </div>
-      <div class="vx-mid">
-        <div class="vx-ring" title="مؤشر امتثال المركبة: الوثائق السارية من 5 (الناقصة تُحسب نصف)"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" stroke="#e8edf3" stroke-width="5" fill="none"/><circle cx="27" cy="27" r="${R}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-sc/100)).toFixed(1)}" transform="rotate(-90 27 27)"/></svg><b>${sc}%</b></div>
-        <div class="vx-st"><span class="vx-badge ${lv}">${lvTxt}</span><small>${ps.reasons.length? esc(ps.reasons.slice(0,2).map(r=>r.txt).join(' · ')) : 'كل الوثائق والاستلام مكتملة'}</small></div>
-      </div>
-      <dl class="vx-info">
-        <div><dt>السائق</dt><dd>${esc(c.driver)||'بدون مستلم'}</dd></div>
-        <div><dt>الموقع</dt><dd>${esc((c.locations||[])[0]||'—')}</dd></div>
-        <div class="w"><dt>المشروع</dt><dd title="${esc(c.project)}">${esc(c.project)||'—'}</dd></div>
-      </dl>
-      <div class="vx-cmp">${D.map(([n,l])=>`<div class="${cls(l)}"><i></i><span>${n}</span></div>`).join('')}</div>
-      <div class="vx-foot">
-        <div><span>الصيانة</span><b>${c.maintenance_count||mc.length}</b></div>
-        <div><span>التكلفة</span><b>${cost?Math.round(cost).toLocaleString('en'):'—'}</b></div>
-        <div><span>آخر صيانة</span><b>${last||'—'}</b></div>
-        ${c.accidents_count||(c.violations||[]).length?`<div class="vx-al">${c.accidents_count?'💥 '+c.accidents_count:''} ${(c.violations||[]).length?'🚨 '+(c.violations||[]).length:''}</div>`:''}
+      const lvTxt = {danger:'أولوية عالية',warn:'تحتاج متابعة',ok:'جاهزة'}[lv];
+      const nv = (c.violations||[]).length;
+      return `<div class="car-card vd ${lv}" data-idx="${c.__idx}">
+      <div class="vd-s"><div class="vd-pl"><span class="n">${esc(pm[1])}</span><span class="l">${esc(pm[2])}</span></div>
+        <div class="vd-lv">${lvTxt}</div>${ps.reasons.length?`<div class="vd-why">${esc(ps.reasons[0].txt)}${ps.reasons.length>1?' +'+(ps.reasons.length-1):''}</div>`:''}</div>
+      <div class="vd-b">
+        <div class="vd-t"><b>${esc(c.make)} ${esc(c.model)}</b><span>${esc(c.year)||''}</span>${regFiles(c).length?'<em class="vd-reg" title="الاستمارة مرفوعة">🪪</em>':''}</div>
+        <div class="vd-kv">
+          <div><span>السائق</span><b>${esc(c.driver)||'بدون مستلم'}</b></div>
+          <div><span>الموقع</span><b>${esc((c.locations||[])[0]||'—')}</b></div>
+          <div class="w"><span>المشروع</span><b title="${esc(c.project)}">${esc(c.project)||'—'}</b></div>
+          <div><span>الصيانة</span><b><em>${c.maintenance_count||mc.length}</em> · <em>${cost?Math.round(cost).toLocaleString('en'):'0'}</em> ريال</b></div>
+          <div><span>آخر صيانة</span><b><em>${last||'—'}</em></b></div>
+        </div>
+        <div class="vd-dots">${D.map(([n,l])=>`<span class="${cls(l)}"><i></i>${n}</span>`).join('')}${c.accidents_count||nv?`<span class="vd-al">${c.accidents_count?'💥'+c.accidents_count:''}${nv?' 🚨'+nv:''}</span>`:''}</div>
       </div>
     </div>`; })()}`).join('');
   grid.querySelectorAll('.car-card').forEach(el=>el.addEventListener('click', ()=>openModal(parseInt(el.dataset.idx))));
@@ -2952,6 +2971,42 @@ function invCellHtml(c,m){
     <label class="clear-btn" style="padding:3px 8px;cursor:pointer;display:inline-block">⬆ رفع<input type="file" class="inv-file" accept="image/*,application/pdf" hidden data-key="${key}" data-label="${esc(invLabel(c,m))}"></label>
     <span class="inv-msg" style="font-size:11px;color:var(--muted)"></span></span>`;
 }
+function regKey(c){ return 'reg'+invHash(String(c.plate_key||c.plate||'')); }
+function regFiles(c){ return INVOICE_INDEX[regKey(c)]||[]; }
+function regSectionHtml(c){
+  const key=regKey(c), list=regFiles(c), last=list[list.length-1];
+  const pv = last ? (/\.pdf$/i.test(last.p) ? `<a class="reg-pdf" href="./${encodeURI(last.p)}" target="_blank" rel="noopener">📄 فتح الاستمارة (PDF)</a>` : `<a href="./${encodeURI(last.p)}" target="_blank" rel="noopener"><img class="reg-img" src="./${encodeURI(last.p)}" alt="استمارة ${esc(c.plate)}" onerror="this.closest('a').outerHTML='<div class=&quot;reg-wait&quot;>⏳ تم الرفع — الصورة هتظهر بعد حوالي دقيقة</div>'"></a>`) : `<div class="reg-empty">لا توجد استمارة مرفوعة لهذه المركبة</div>`;
+  return `<div class="sub-heading">🪪 الاستمارة (رخصة السير)</div><div class="reg-box">${pv}
+    <div class="inv-cell" data-key="${key}" style="margin-top:10px"><span class="inv-views">${invViewsHtml(key)}</span>
+    <label class="clear-btn" style="padding:4px 10px;cursor:pointer;display:inline-block">⬆ ${last?'رفع نسخة جديدة':'رفع الاستمارة'}<input type="file" class="inv-file" accept="image/*,application/pdf" hidden data-key="${key}" data-label="ist_${esc(String(c.plate||'').replace(/\D/g,''))}"></label>
+    <span class="inv-msg" style="font-size:11px;color:var(--muted)"></span></div></div>`;
+}
+async function uploadRegFile(c, file){
+  let blob=file, ext='pdf';
+  if(file.type.startsWith('image/')){ blob=await compressImage(file); ext='jpg'; }
+  else if(file.type!=='application/pdf') throw new Error('TYPE');
+  const body={ action:'invoice', passcode: localStorage.getItem('fleet_team_passcode')||'', key:regKey(c), label:'ist_'+String(c.plate||'').replace(/\D/g,''), ext, content_base64: await fileToBase64(blob) };
+  const res=await fetch(GITHUB_PAGES_SYNC.publishEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)});
+  const j=await res.json().catch(()=>({}));
+  if(!(res.ok && j.ok)) throw new Error(j.reason||res.status);
+  (INVOICE_INDEX[regKey(c)]=INVOICE_INDEX[regKey(c)]||[]).push({p:j.path,t:new Date().toISOString()});
+}
+document.addEventListener('change', async (e)=>{
+  if(e.target.id!=='regBulkInput') return;
+  const files=[...e.target.files]; e.target.value=''; if(!files.length) return;
+  const plan=[], miss=[];
+  files.forEach(f=>{ const d=(f.name.replace(/\.[^.]+$/,'').match(/\d+/)||[''])[0];
+    const hits=CARS.filter(c=>String(c.plate||'').replace(/\D/g,'')===d);
+    if(d && hits.length===1) plan.push([hits[0],f]); else miss.push(f.name+(hits.length>1?' (أكثر من مركبة بنفس الرقم)':' (رقم غير موجود)')); });
+  if(!plan.length){ alert('مفيش ملفات مطابقة لأرقام لوحات.\nاسم كل ملف لازم يكون رقم اللوحة، مثال: 5801.jpg'); return; }
+  if(!confirm(`هيتم رفع ${plan.length} استمارة${miss.length?`\n\nملفات مش هتترفع (${miss.length}):\n`+miss.join('\n'):''}\n\nتكمل؟`)) return;
+  const btn=document.getElementById('regBulkBtn'), lbl=btn.firstChild; let ok=0, bad=[];
+  for(let i=0;i<plan.length;i++){ lbl.textContent=`⏳ ${i+1}/${plan.length} `;
+    try{ await uploadRegFile(plan[i][0], plan[i][1]); ok++; }catch(err){ bad.push(plan[i][1].name); } }
+  lbl.textContent='🪪 رفع استمارات';
+  alert(`✅ تم رفع ${ok} استمارة${bad.length?`\n❌ تعذّر رفع: ${bad.join('، ')}`:''}\n\nالصور هتظهر في ملف كل مركبة بعد حوالي دقيقة.`);
+  if(typeof renderAll==='function') renderAll();
+});
 async function loadInvoiceIndex(){
   try{ const r=await fetch('./invoices.json?ts='+Date.now()); if(r.ok) INVOICE_INDEX = await r.json(); }catch(e){}
 }
@@ -3018,6 +3073,7 @@ function buildModalPanes(c){
   ];
   let infoHtml = `<div class="info-grid">` + infoItems.map(([k,v])=>`
     <div class="info-item"><div class="k">${esc(k)}</div><div class="v">${esc(v)||'—'}</div></div>`).join('') + `</div>`;
+  infoHtml += regSectionHtml(c);
   infoHtml += `<div class="sub-heading">🧑‍✈️ السائق الحالي</div>
     <div class="info-grid">
       <div class="info-item"><div class="k">الاسم</div><div class="v">${esc(c.driver)||'— لا يوجد مستلم حاليًا —'}</div></div>
