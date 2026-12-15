@@ -2780,7 +2780,7 @@ function custodyPrintDoc(rows, S){
   const ld = (RPT.to || (rows.length?rows[rows.length-1].date:'') || new Date().toISOString().slice(0,10));
   const mi = parseInt(String(ld).slice(5,7),10)-1, yr = String(ld).slice(0,4);
   const title = `بيان مصروفات&nbsp;&nbsp;/&nbsp;&nbsp;عــهــدة (${AR_M[mi]||''}) ${e(yr)}`;
-  const body = rows.map((x,i)=>`<tr><td>${i+1}</td><td class="nw">${e(x.date)}</td><td>${e(x.doc)}</td><td class="desc">${e(x.desc)}</td><td class="num">${x.cost?rptMoney(x.cost):'-'}</td><td class="nw plate">${x.plate?'( '+e(x.plate)+' )':'-'}</td><td>${e(x.project)||'-'}</td><td class="nw">${e(x.employee)}</td><td>${e(x.notes)}</td></tr>`).join('');
+  const body = rows.map((x,i)=>`<tr><td>${i+1}</td><td class="nw"><b>${e(x.id)||'-'}</b></td><td class="nw">${e(x.date)}</td><td>${e(x.doc)}</td><td class="desc">${e(x.desc)}</td><td class="num">${x.cost?rptMoney(x.cost):'-'}</td><td class="nw plate">${x.plate?'( '+e(x.plate)+' )':'-'}</td><td>${e(x.project)||'-'}</td><td class="nw">${e(x.employee)}</td><td>${e(x.notes)}</td></tr>`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${e(custodyTitle())}</title>
 <style>@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Arial,Tahoma,sans-serif;color:#000;margin:0;font-size:11px}
@@ -2802,8 +2802,8 @@ thead{display:table-header-group}tr{page-break-inside:avoid}.avoid{page-break-in
 <div class="band">${title}</div>
 <div class="info"><div>اسم مستلم العهدة&nbsp;/&nbsp;&nbsp;${e(S.c.holder)}</div><div>المدير المباشر&nbsp;/&nbsp;&nbsp;${e(S.c.manager)}</div></div>
 <div class="info2">اسم المشروع&nbsp;/&nbsp;&nbsp;${e(S.c.project)}</div>
-<table><thead><tr><th style="width:26px">م</th><th>التاريخ</th><th>رقم المستند</th><th style="width:34%">بيان</th><th>القيمة</th><th>رقم اللوحة</th><th>المشروع</th><th>المستلم</th><th>ملاحظات</th></tr></thead>
-<tbody>${body||'<tr><td colspan="9">لا توجد مصروفات</td></tr>'}<tr class="tot"><td colspan="4">الإجمالي</td><td>${rptMoney(S.thisSum)}</td><td colspan="4"></td></tr></tbody></table>
+<table><thead><tr><th style="width:26px">م</th><th>رقم العملية</th><th>التاريخ</th><th>رقم المستند</th><th style="width:32%">بيان</th><th>القيمة</th><th>رقم اللوحة</th><th>المشروع</th><th>المستلم</th><th>ملاحظات</th></tr></thead>
+<tbody>${body||'<tr><td colspan="10">لا توجد مصروفات</td></tr>'}<tr class="tot"><td colspan="5">الإجمالي</td><td>${rptMoney(S.thisSum)}</td><td colspan="4"></td></tr></tbody></table>
 <table class="sum avoid"><tr><td>قيمة العهدة</td><td class="v">${rptMoney(S.amount)}</td></tr><tr><td>مصروف سابق</td><td class="v">${rptMoney(S.prev)}</td></tr><tr><td>مصروف هذا البيان</td><td class="v">${rptMoney(S.thisSum)}</td></tr><tr class="r"><td>المتبقي من العهدة</td><td class="v">${rptMoney(S.remaining)}</td></tr></table>
 <div class="sign avoid"><div>اعتماد مدير الإدارة<small>الاسم / ................ &nbsp; التوقيع / ................</small></div><div>إدارة الحركة<small>التوقيع / ................</small></div></div>
 </body></html>`;
@@ -2827,13 +2827,13 @@ ${V.map((v,i)=>`<tr><td>${i+1}</td><td>${e(v.no)}</td><td>${e(v.date)}</td><td s
 function custodyXlsx(rows, S){
   const aoa = [['شركة خارطة الإنماء للاستشارات الهندسية'],['Namaa Map For Consulting Engineers Company'],[],[custodyTitle()],
     ['اسم مستلم العهدة / ' + (S.c.holder||''), '', '', 'المدير المباشر / ' + (S.c.manager||'')], ['اسم المشروع / ' + (S.c.project||''), '', '', 'الفترة / ' + custodyPeriod(rows)], [],
-    ['م','التاريخ','رقم المستند','بيان','القيمة','رقم اللوحة','المشروع','المستلم','ملاحظات']];
-  rows.forEach((x,i)=>aoa.push([i+1, x.date, x.doc, x.desc, x.cost?Number(x.cost):'', x.plate?'( '+x.plate+' )':'-', x.project||S.c.project||'', x.employee, x.notes]));
-  aoa.push(['','','','الإجمالي', S.thisSum]); aoa.push([]);
+    ['م','رقم العملية','التاريخ','رقم المستند','بيان','القيمة','رقم اللوحة','المشروع','المستلم','ملاحظات']];
+  rows.forEach((x,i)=>aoa.push([i+1, x.id===''||x.id==null?'':(isNaN(Number(x.id))?x.id:Number(x.id)), x.date, x.doc, x.desc, x.cost?Number(x.cost):'', x.plate?'( '+x.plate+' )':'-', x.project||S.c.project||'', x.employee, x.notes]));
+  aoa.push(['','','','','الإجمالي', S.thisSum]); aoa.push([]);
   aoa.push(['قيمة العهدة', S.amount, '', 'مصروف سابق', S.prev]); aoa.push(['مصروف هذا البيان', S.thisSum, '', 'المتبقي', S.remaining]); aoa.push([]);
-  aoa.push(['اعتماد مدير الإدارة', '', '', '', '', 'إدارة الحركة']);
+  aoa.push(['اعتماد مدير الإدارة', '', '', '', '', '', 'إدارة الحركة']);
   const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views']=[{RTL:true}];
-  ws['!cols'] = [{wch:6},{wch:12},{wch:14},{wch:46},{wch:12},{wch:16},{wch:22},{wch:18},{wch:20}];
+  ws['!cols'] = [{wch:6},{wch:11},{wch:12},{wch:14},{wch:46},{wch:12},{wch:16},{wch:22},{wch:18},{wch:20}];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'بيان عهدة'); wb.Workbook={Views:[{RTL:true}]};
   XLSX.writeFile(wb, `custody_${String(RPT.custody).replace(/[^\w-]/g,'')}_${RPT.from||'start'}_${RPT.to||'end'}.xlsx`);
 }
