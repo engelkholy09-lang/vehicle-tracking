@@ -536,6 +536,8 @@ tbody tr:hover td{background:#f3f6fb}
 .reg-empty,.reg-wait{color:#7a8696;font-size:13px;text-align:center;padding:16px}
 .reg-pdf{display:inline-block;font-weight:700;color:#15406b}
 .vd-reg{font-style:normal;margin-right:auto;font-size:15px}
+
+.rp-sort{background:transparent;border:1px solid rgba(255,255,255,.35);color:inherit;font:inherit;font-weight:700;padding:3px 10px;border-radius:14px;cursor:pointer;white-space:nowrap}.rp-sort:hover{background:rgba(255,255,255,.12)}.rp-sort.on{background:#C9A227;border-color:#C9A227;color:#0F2B46}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -1132,7 +1134,7 @@ function buildDashboardDataV2(workbook){
     const loc = g(row,'الموقع'); const tr = g(row,'جهاز تتبع');
     cars.set(key, {
       plate_key:key, plate_raw:`${num} ${letters}`.trim(), plate:`${num} ${letters}`.trim(),
-      make:g(row,'الماركة'), model:g(row,'الموديل'), year:g(row,'سنة الصنع'), chassis:g(row,'رقم الهيكل'), serial:g(row,'الرقم التسلسلي'),
+      make:g(row,'الماركة'), model:g(row,'الموديل'), year:g(row,'سنة الصنع'), driver_birth:g(row,'سنة ميلاد السائق'), chassis:g(row,'رقم الهيكل'), serial:g(row,'الرقم التسلسلي'),
       locations: loc? [loc] : [], driver:g(row,'المستلم الحالي'), phone:g(row,'رقم الجوال'), project:g(row,'المشروع'),
       odometer:g(row,'قراءة العداد'), prev_driver:g(row,'المستلم السابق'), national_id:g(row,'رقم الهوية'),
       auth_expiry:g(row,'تاريخ انتهاء التفويض'), inspection_note:g(row,'تاريخ انتهاء الفحص'), license_expiry:g(row,'تاريخ انتهاء الرخصة'),
@@ -2687,13 +2689,14 @@ function openMonthReport(ym){
 
 
 /* ================= REPORTS TAB ================= */
-const RPT = { custody:'', from:'', to:'', excluded:new Set(), vst:'' };
+const RPT = { custody:'', from:'', to:'', excluded:new Set(), vst:'', sort:'date' };
 function rptMoney(n){ return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function custodyRows(){
   const R = REPORT || {}; let rows = (R.expenses||[]).filter(e=>e.custody===RPT.custody);
   if(RPT.from){ const f=parseDate(RPT.from); rows = rows.filter(e=>{const d=parseDate(e.date); return d && d>=f;}); }
   if(RPT.to){ const t=parseDate(RPT.to); rows = rows.filter(e=>{const d=parseDate(e.date); return d && d<=t;}); }
-  return rows.slice().sort((a,b)=>(parseDate(a.date)||0)-(parseDate(b.date)||0));
+  const dn=e=>{const d=parseDate(e.date); return d?d.getTime():0;}, idn=e=>{const n=parseFloat(String(e.id).replace(/[^\d.]/g,'')); return isNaN(n)?Infinity:n;};
+  return rows.slice().sort(RPT.sort==='id' ? (a,b)=>(idn(a)-idn(b))||(dn(a)-dn(b)) : (a,b)=>(dn(a)-dn(b))||(idn(a)-idn(b)));
 }
 function custodySummary(rowsIncl){
   const R = REPORT || {}; const c = (R.custodies||[]).find(x=>x.id===RPT.custody) || {};
@@ -2725,6 +2728,7 @@ function renderReports(){
       <label>رقم العهدة<br><select id="rpCust" ${sel}>${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===RPT.custody?'selected':''}>${esc(c.id)} — ${esc(c.holder)}</option>`).join('')}</select></label>
       <label>من تاريخ<br><input type="date" id="rpFrom" value="${esc(RPT.from)}" ${sel}></label>
       <label>إلى تاريخ<br><input type="date" id="rpTo" value="${esc(RPT.to)}" ${sel}></label>
+      <label>الترتيب حسب<br><select id="rpSort" ${sel}><option value="date" ${RPT.sort==='date'?'selected':''}>التاريخ</option><option value="id" ${RPT.sort==='id'?'selected':''}>رقم العملية</option></select></label>
       <button class="clear-btn" id="rpPrint" style="background:#0F2B46;color:#fff">🖨️ طباعة / PDF</button>
       <button class="clear-btn" id="rpXlsx">📥 Excel</button>
     </div>
@@ -2732,7 +2736,7 @@ function renderReports(){
       ${[['قيمة العهدة',S.amount],['مصروف سابق',S.prev],['مصروف هذا البيان',S.thisSum],['المتبقي',S.remaining]].map(([l,v],i)=>`<div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center;border-top:3px solid ${i===3?'#C9A227':'#127C8A'}"><div style="font-size:20px;font-weight:800;color:${i===3&&v<0?'#c0392b':'var(--primary)'}">${rptMoney(v)}</div><div style="font-size:12px;color:var(--muted)">${l} (ر.س)</div></div>`).join('')}
     </div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${rows.length} مصروف${RPT.from?'':' — حدد «من تاريخ» عشان المصروف السابق يتحسب'} • شيل العلامة من أي سطر مش عايزه في البيان</div>
-    <div style="overflow-x:auto"><table style="min-width:0;width:100%;font-size:13px"><thead><tr><th>✓</th><th>م</th><th>التاريخ</th><th>رقم المستند</th><th>البيان</th><th>القيمة</th><th>رقم اللوحة</th><th>المستلم</th><th>رقم العملية</th></tr></thead>
+    <div style="overflow-x:auto"><table style="min-width:0;width:100%;font-size:13px"><thead><tr><th>✓</th><th>م</th><th><button class="rp-sort${RPT.sort==='date'?' on':''}" data-rpsort="date" title="ترتيب حسب التاريخ">التاريخ ${RPT.sort==='date'?'▲':'⇅'}</button></th><th>رقم المستند</th><th>البيان</th><th>القيمة</th><th>رقم اللوحة</th><th>المستلم</th><th><button class="rp-sort${RPT.sort==='id'?' on':''}" data-rpsort="id" title="ترتيب حسب رقم العملية">رقم العملية ${RPT.sort==='id'?'▲':'⇅'}</button></th></tr></thead>
     <tbody>${rows.length? rows.map((e,i)=>`<tr style="${RPT.excluded.has(e)?'opacity:.4;text-decoration:line-through':''}"><td><input type="checkbox" data-rpi="${i}" ${RPT.excluded.has(e)?'':'checked'}></td><td>${i+1}</td><td style="white-space:nowrap">${esc(e.date)}</td><td>${esc(e.doc)}</td><td style="white-space:normal">${esc(e.desc)}</td><td style="font-weight:700;white-space:nowrap">${e.cost?rptMoney(e.cost):'—'}</td><td style="white-space:nowrap">${esc(e.plate)||'-'}</td><td>${esc(e.employee)}</td><td style="font-weight:700;color:var(--primary)">${esc(e.id)||'—'}</td></tr>`).join('') : `<tr><td colspan="9" class="empty-state">لا توجد مصروفات بهذه الاختيارات</td></tr>`}</tbody></table></div>`}
   </div>
   <div class="chart-card" id="violCard" style="margin-bottom:16px">
@@ -2765,6 +2769,8 @@ function renderReports(){
     const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!views']=[{RTL:true}]; ws['!cols']=[{wch:5},{wch:14},{wch:12},{wch:14},{wch:12},{wch:20},{wch:22},{wch:12},{wch:26}];
     const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'المخالفات'); wb.Workbook={Views:[{RTL:true}]}; XLSX.writeFile(wb,'violations.xlsx'); });
   on('rpCust','change',e=>{ RPT.custody=e.target.value; RPT.excluded=new Set(); renderReports(); });
+  box.querySelectorAll('[data-rpsort]').forEach(b=>b.addEventListener('click',()=>{ RPT.sort=b.dataset.rpsort; renderReports(); }));
+  on('rpSort','change',e=>{ RPT.sort=e.target.value; renderReports(); });
   on('rpFrom','change',e=>{ RPT.from=e.target.value; RPT.excluded=new Set(); renderReports(); });
   on('rpTo','change',e=>{ RPT.to=e.target.value; RPT.excluded=new Set(); renderReports(); });
   box.querySelectorAll('[data-rpi]').forEach(cb=>cb.addEventListener('change',()=>{ const e=rows[Number(cb.dataset.rpi)]; if(cb.checked) RPT.excluded.delete(e); else RPT.excluded.add(e); renderReports(); }));
@@ -3079,6 +3085,7 @@ function buildModalPanes(c){
       <div class="info-item"><div class="k">الاسم</div><div class="v">${esc(c.driver)||'— لا يوجد مستلم حاليًا —'}</div></div>
       <div class="info-item"><div class="k">الجوال</div><div class="v">${esc(c.phone)||'—'}</div></div>
       <div class="info-item"><div class="k">رقم الهوية</div><div class="v">${esc(c.national_id)||'—'}</div></div>
+      <div class="info-item"><div class="k">سنة الميلاد</div><div class="v">${(()=>{const y=parseInt(c.driver_birth); if(!y) return esc(c.driver_birth)||'—'; const age=new Date().getFullYear()-y; return esc(String(y))+(age>0&&age<100?` <span style="color:var(--muted);font-weight:400">(العمر ${age} سنة)</span>`:'');})()}</div></div>
     </div>`;
   if(c.prev_driver){
     infoHtml += `<div class="sub-heading">👤 السائق السابق</div>
